@@ -1,0 +1,133 @@
+import ReverseLittlewoodOfford
+
+
+-- Section 1. The minimum and the independent finite product distribution.
+#check ReverseLittlewoodOfford.norm_sq_coordinates
+#check ReverseLittlewoodOfford.cube_card
+#check ReverseLittlewoodOfford.minimum_attained
+#check ReverseLittlewoodOfford.minimum_le
+#check ReverseLittlewoodOfford.count_le_cube
+#check ReverseLittlewoodOfford.minimum_uniform_probability
+#check ReverseLittlewoodOfford.independent_uniform_signs
+#check ReverseLittlewoodOfford.success_probability
+
+-- Section 2. These checks include the construction from arbitrary inputs.
+#check ReverseLittlewoodOfford.count_reindex
+#check ReverseLittlewoodOfford.count_negations
+#check ReverseLittlewoodOfford.count_rotation
+#check ReverseLittlewoodOfford.sorted_representatives
+#check ReverseLittlewoodOfford.reduce_to_minimal_angles
+#check ReverseLittlewoodOfford.prefix_length
+#check ReverseLittlewoodOfford.suffix_length
+#check ReverseLittlewoodOfford.paired_kernel
+#check ReverseLittlewoodOfford.length_and_weighted_bounds
+#check ReverseLittlewoodOfford.chord_integral
+#check ReverseLittlewoodOfford.gap_even
+#check ReverseLittlewoodOfford.gap_zero
+#check ReverseLittlewoodOfford.gap_mono
+#check ReverseLittlewoodOfford.gap_convex
+#check ReverseLittlewoodOfford.gap_continuous
+#check ReverseLittlewoodOfford.gap_second_deriv
+#check ReverseLittlewoodOfford.support_integral_distance
+#check ReverseLittlewoodOfford.planar_support
+#check ReverseLittlewoodOfford.location
+#check ReverseLittlewoodOfford.location_segment
+#check ReverseLittlewoodOfford.location_convex_hull
+#check ReverseLittlewoodOfford.minimum_anchor_norm_sq
+#check ReverseLittlewoodOfford.open_completion_gap
+#check ReverseLittlewoodOfford.chord_weights
+#check ReverseLittlewoodOfford.subfamily_displacement
+
+-- Section 3. The partition, the count with indexed choices and the injection.
+#check ReverseLittlewoodOfford.monotone_matching
+#check ReverseLittlewoodOfford.harris_cube
+#check ReverseLittlewoodOfford.subsetSigning_order
+#check ReverseLittlewoodOfford.subsetSigning_weight
+#check ReverseLittlewoodOfford.matching_partition
+#check ReverseLittlewoodOfford.matching_size
+#check ReverseLittlewoodOfford.signedWeight_mono
+#check ReverseLittlewoodOfford.class_parameters
+#check ReverseLittlewoodOfford.two_of_four
+#check ReverseLittlewoodOfford.paired_lower
+#check ReverseLittlewoodOfford.endpoint_sum
+#check ReverseLittlewoodOfford.paired_injection_bound
+#check ReverseLittlewoodOfford.universal_lower
+
+-- Section 4. Integer data, realization, separation and distinct directions.
+#check ReverseLittlewoodOfford.five_entry_base
+#check ReverseLittlewoodOfford.five_entry_values
+#check ReverseLittlewoodOfford.moment_bound
+#check ReverseLittlewoodOfford.second_moment_bound
+#check ReverseLittlewoodOfford.extension_formula
+#check ReverseLittlewoodOfford.extension_same_positive
+#check ReverseLittlewoodOfford.extension_same_bound
+#check ReverseLittlewoodOfford.extension_opposite
+#check ReverseLittlewoodOfford.extension_double
+#check ReverseLittlewoodOfford.extension_nonzero
+#check ReverseLittlewoodOfford.negativeCount_eq_card
+#check ReverseLittlewoodOfford.negativeCount_on_layer
+#check ReverseLittlewoodOfford.integer_parameters
+#check ReverseLittlewoodOfford.parameterPoint_unit
+#check ReverseLittlewoodOfford.realization_rational
+#check ReverseLittlewoodOfford.realization_coordinates
+#check ReverseLittlewoodOfford.weightedMoment_bound
+#check ReverseLittlewoodOfford.weightedMoment_error
+#check ReverseLittlewoodOfford.scaled_error
+#check ReverseLittlewoodOfford.norm_comparison
+#check ReverseLittlewoodOfford.realization_horizontal_bound
+#check ReverseLittlewoodOfford.realization_large_total
+#check ReverseLittlewoodOfford.realization_one_layer
+#check ReverseLittlewoodOfford.rational_realization
+#check ReverseLittlewoodOfford.perturb_rational
+#check ReverseLittlewoodOfford.strict_comparisons_open
+#check ReverseLittlewoodOfford.rational_upper_bound
+
+-- Global assembly, additional exact probabilities and the filter of odd sizes.
+#check ReverseLittlewoodOfford.main_theorem
+#check ReverseLittlewoodOfford.odd_minimum
+#check ReverseLittlewoodOfford.probability_one
+#check ReverseLittlewoodOfford.equilateral_norm
+#check ReverseLittlewoodOfford.probability_three
+#check ReverseLittlewoodOfford.even_coordinates
+#check ReverseLittlewoodOfford.even_norm_sq
+#check ReverseLittlewoodOfford.probability_even
+#check ReverseLittlewoodOfford.odd_root_limit
+#check ReverseLittlewoodOfford.odd_probability_limit
+
+-- Other public interfaces cited in the paper correspondence.
+#check ReverseLittlewoodOfford.MinimalAngles
+#check ReverseLittlewoodOfford.anchorAngle_count
+#check ReverseLittlewoodOfford.anchor_exists
+#check ReverseLittlewoodOfford.completion_criterion
+#check ReverseLittlewoodOfford.cosine_budget
+#check ReverseLittlewoodOfford.count
+#check ReverseLittlewoodOfford.equilateral_count
+#check ReverseLittlewoodOfford.even_witness
+#check ReverseLittlewoodOfford.exact_minimum
+#check ReverseLittlewoodOfford.exact_probability
+#check ReverseLittlewoodOfford.gap_deriv
+#check ReverseLittlewoodOfford.gap_pair_bound
+#check ReverseLittlewoodOfford.liftAngle_period
+#check ReverseLittlewoodOfford.maxMagnitude
+#check ReverseLittlewoodOfford.norm_signedSum_one
+#check ReverseLittlewoodOfford.oneLayer
+#check ReverseLittlewoodOfford.pairedCount
+#check ReverseLittlewoodOfford.parameterPoint_injective
+#check ReverseLittlewoodOfford.parameterPoint_right
+#check ReverseLittlewoodOfford.probability_exponent
+#check ReverseLittlewoodOfford.projection_bound
+#check ReverseLittlewoodOfford.quadratic
+#check ReverseLittlewoodOfford.realization
+#check ReverseLittlewoodOfford.reflection_pairedSet
+#check ReverseLittlewoodOfford.scale
+#check ReverseLittlewoodOfford.scale_pos
+#check ReverseLittlewoodOfford.selected_cos
+#check ReverseLittlewoodOfford.selected_integral
+#check ReverseLittlewoodOfford.selected_sin
+#check ReverseLittlewoodOfford.signedSum
+#check ReverseLittlewoodOfford.successful
+#check ReverseLittlewoodOfford.support_integral_quadrant
+#check ReverseLittlewoodOfford.three_lower
+#check ReverseLittlewoodOfford.three_success
+#check ReverseLittlewoodOfford.total_parity
+#check ReverseLittlewoodOfford.weighted_prefix

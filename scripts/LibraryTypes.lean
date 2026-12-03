@@ -1,0 +1,43 @@
+import ReverseLittlewoodOfford
+
+-- Library interfaces used at the mathematical boundaries of the development.
+#check @Complex.sq_norm
+#check @Complex.normSq_apply
+#check @Nat.find_spec
+#check @Nat.find_min'
+#check @Fintype.card_piFinset
+#check @Fin.snocEquiv
+#check @Finset.abs_sum_le_sum_abs
+#check @Finset.sum_sq_le_sq_sum_of_nonneg
+#check @IsUpperSet.le_card_inter_finset
+#check @Fintype.all_card_le_filter_rel_iff_exists_injective
+#check @Filter.eventually_all
+#check @tendsto_one_div_add_atTop_nhds_zero_nat
+#check @ConvexOn.le_on_segment
+#check @integral_sin
+#check @integral_cos
+#check @Tuple.monotone_sort
+#check @Finset.exists_min_image
+#check @MeasureTheory.measureReal_biUnion_finset_le
+#check @MeasureTheory.Integrable.integral_eq_integral_Ioc_meas_le
+#check @MeasureTheory.integral_finset_biUnion
+#check @MeasureTheory.MeasurePreserving.setIntegral_preimage_emb
+#check @intervalIntegral.abs_integral_le_integral_abs
+#check @Real.rpow_mul
+
+#check @Finset.card_le_card_of_injOn
+#check @Equiv.sum_comp
+#check @Fintype.card_congr
+#check @Fintype.sum_prod_type
+#check @Complex.norm_mul_cos_arg
+#check @Complex.norm_mul_sin_arg
+#check @Real.sq_sqrt
+#check @HasDerivAt.sqrt
+#check @round_le
+#check @Finset.sup'
+#check @Finset.le_sup'
+#check @Finset.card_equiv
+#check @Real.continuous_const_rpow
+#check @Real.sqrt_eq_rpow
+#check @Filter.eventually_inf_principal
+#check @segment_subset_convexHull

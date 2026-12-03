@@ -1,0 +1,77 @@
+Complex.sq_norm : ∀ (z : ℂ), ‖z‖ ^ 2 = Complex.normSq z
+Complex.normSq_apply : ∀ (z : ℂ), Complex.normSq z = z.re * z.re + z.im * z.im
+@Nat.find_spec : ∀ {p : ℕ → Prop} [inst : DecidablePred p] (H : ∃ n, p n), p (Nat.find H)
+@Nat.find_min' : ∀ {p : ℕ → Prop} [inst : DecidablePred p] (H : ∃ n, p n) {m : ℕ}, p m → Nat.find H ≤ m
+@Fintype.card_piFinset : ∀ {ι : Type u_1} {α : ι → Type u_2} [inst : DecidableEq ι] [inst_1 : Fintype ι]
+  (s : (i : ι) → Finset (α i)), (Fintype.piFinset s).card = ∏ i, (s i).card
+@Fin.snocEquiv : {n : ℕ} →
+  (α : Fin (n + 1) → Type u_1) → α (Fin.last n) × ((i : Fin n) → α i.castSucc) ≃ ((i : Fin (n + 1)) → α i)
+@Finset.abs_sum_le_sum_abs : ∀ {ι : Type u_1} {G : Type u_2} [inst : AddCommGroup G] [inst_1 : LinearOrder G]
+  [inst_2 : IsOrderedAddMonoid G] (f : ι → G) (s : Finset ι), |∑ i ∈ s, f i| ≤ ∑ i ∈ s, |f i|
+@Finset.sum_sq_le_sq_sum_of_nonneg : ∀ {ι : Type u_1} {R : Type u_2} [inst : Semiring R] [inst_1 : PartialOrder R]
+  [inst_2 : IsOrderedRing R] {f : ι → R} {s : Finset ι}, (∀ i ∈ s, 0 ≤ f i) → ∑ i ∈ s, f i ^ 2 ≤ (∑ i ∈ s, f i) ^ 2
+@IsUpperSet.le_card_inter_finset : ∀ {α : Type u_1} [inst : DecidableEq α] {𝒜 ℬ : Finset (Finset α)}
+  [inst_1 : Fintype α], IsUpperSet ↑𝒜 → IsUpperSet ↑ℬ → 𝒜.card * ℬ.card ≤ 2 ^ Fintype.card α * (𝒜 ∩ ℬ).card
+@Fintype.all_card_le_filter_rel_iff_exists_injective : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype β]
+  (r : α → β → Prop) [inst_1 : (a : α) → DecidablePred (r a)],
+  (∀ (A : Finset α), A.card ≤ {b | ∃ a ∈ A, r a b}.card) ↔ ∃ f, Function.Injective f ∧ ∀ (x : α), r x (f x)
+@Filter.eventually_all : ∀ {α : Type u_1} {ι : Sort u_2} [inst : Finite ι] {l : Filter α} {p : ι → α → Prop},
+  (∀ᶠ (x : α) in l, ∀ (i : ι), p i x) ↔ ∀ (i : ι), ∀ᶠ (x : α) in l, p i x
+tendsto_one_div_add_atTop_nhds_zero_nat : Filter.Tendsto (fun n => 1 / (↑n + 1)) Filter.atTop (nhds 0)
+@ConvexOn.le_on_segment : ∀ {𝕜 : Type u_1} {E : Type u_2} {β : Type u_3} [inst : Semiring 𝕜] [inst_1 : PartialOrder 𝕜]
+  [inst_2 : AddCommMonoid E] [inst_3 : AddCommMonoid β] [inst_4 : LinearOrder β] [inst_5 : IsOrderedAddMonoid β]
+  [inst_6 : SMul 𝕜 E] [inst_7 : Module 𝕜 β] [inst_8 : OrderedSMul 𝕜 β] {s : Set E} {f : E → β},
+  ConvexOn 𝕜 s f → ∀ {x y z : E}, x ∈ s → y ∈ s → z ∈ segment 𝕜 x y → f z ≤ max (f x) (f y)
+@integral_sin : ∀ {a b : ℝ}, ∫ (x : ℝ) in a..b, Real.sin x = Real.cos a - Real.cos b
+@integral_cos : ∀ {a b : ℝ}, ∫ (x : ℝ) in a..b, Real.cos x = Real.sin b - Real.sin a
+@Tuple.monotone_sort : ∀ {n : ℕ} {α : Type u_1} [inst : LinearOrder α] (f : Fin n → α), Monotone (f ∘ ⇑(Tuple.sort f))
+@Finset.exists_min_image : ∀ {α : Type u_1} {β : Type u_2} [inst : LinearOrder α] (s : Finset β) (f : β → α),
+  s.Nonempty → ∃ x ∈ s, ∀ x' ∈ s, f x ≤ f x'
+@MeasureTheory.measureReal_biUnion_finset_le : ∀ {α : Type u_1} {β : Type u_2} {x : MeasurableSpace α}
+  {μ : MeasureTheory.Measure α} (s : Finset β) (f : β → Set α), μ.real (⋃ b ∈ s, f b) ≤ ∑ p ∈ s, μ.real (f p)
+@MeasureTheory.Integrable.integral_eq_integral_Ioc_meas_le : ∀ {α : Type u_1} [inst : MeasurableSpace α]
+  {μ : MeasureTheory.Measure α} {f : α → ℝ} {M : ℝ},
+  MeasureTheory.Integrable f μ →
+    0 ≤ᵐ[μ] f → (f ≤ᵐ[μ] fun x => M) → ∫ (ω : α), f ω ∂μ = ∫ (t : ℝ) in Set.Ioc 0 M, μ.real {a | t ≤ f a}
+@MeasureTheory.integral_finset_biUnion : ∀ {X : Type u_1} {E : Type u_2} {mX : MeasurableSpace X}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : X → E} {μ : MeasureTheory.Measure X} {ι : Type u_3}
+  (t : Finset ι) {s : ι → Set X},
+  (∀ i ∈ t, MeasurableSet (s i)) →
+    (↑t).Pairwise (Function.onFun Disjoint s) →
+      (∀ i ∈ t, MeasureTheory.IntegrableOn f (s i) μ) →
+        ∫ (x : X) in ⋃ i ∈ t, s i, f x ∂μ = ∑ i ∈ t, ∫ (x : X) in s i, f x ∂μ
+@MeasureTheory.MeasurePreserving.setIntegral_preimage_emb : ∀ {X : Type u_1} {E : Type u_2} {mX : MeasurableSpace X}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {μ : MeasureTheory.Measure X} {Y : Type u_3}
+  {x : MeasurableSpace Y} {f : X → Y} {ν : MeasureTheory.Measure Y},
+  MeasureTheory.MeasurePreserving f μ ν →
+    MeasurableEmbedding f → ∀ (g : Y → E) (s : Set Y), ∫ (x : X) in f ⁻¹' s, g (f x) ∂μ = ∫ (y : Y) in s, g y ∂ν
+@intervalIntegral.abs_integral_le_integral_abs : ∀ {f : ℝ → ℝ} {a b : ℝ} {μ : MeasureTheory.Measure ℝ},
+  a ≤ b → |∫ (x : ℝ) in a..b, f x ∂μ| ≤ ∫ (x : ℝ) in a..b, |f x| ∂μ
+@Real.rpow_mul : ∀ {x : ℝ}, 0 ≤ x → ∀ (y z : ℝ), x ^ (y * z) = (x ^ y) ^ z
+@Finset.card_le_card_of_injOn : ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (f : α → β),
+  (∀ a ∈ s, f a ∈ t) → Set.InjOn f ↑s → s.card ≤ t.card
+@Equiv.sum_comp : ∀ {ι : Type u_1} {κ : Type u_2} {α : Type u_3} [inst : Fintype ι] [inst_1 : Fintype κ]
+  [inst_2 : AddCommMonoid α] (e : ι ≃ κ) (g : κ → α), ∑ i, g (e i) = ∑ i, g i
+@Fintype.card_congr : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β],
+  α ≃ β → Fintype.card α = Fintype.card β
+@Fintype.sum_prod_type : ∀ {γ : Type u_1} {α₁ : Type u_2} {α₂ : Type u_3} [inst : Fintype α₁] [inst_1 : Fintype α₂]
+  [inst_2 : AddCommMonoid γ] (f : α₁ × α₂ → γ), ∑ x, f x = ∑ x, ∑ y, f (x, y)
+Complex.norm_mul_cos_arg : ∀ (x : ℂ), ‖x‖ * Real.cos x.arg = x.re
+Complex.norm_mul_sin_arg : ∀ (x : ℂ), ‖x‖ * Real.sin x.arg = x.im
+@Real.sq_sqrt : ∀ {x : ℝ}, 0 ≤ x → √x ^ 2 = x
+@HasDerivAt.sqrt : ∀ {f : ℝ → ℝ} {f' x : ℝ},
+  HasDerivAt f f' x → f x ≠ 0 → HasDerivAt (fun y => √(f y)) (f' / (2 * √(f x))) x
+@round_le : ∀ {α : Type u_1} [inst : Ring α] [inst_1 : LinearOrder α] [inst_2 : IsStrictOrderedRing α]
+  [inst_3 : FloorRing α] (x : α) (z : ℤ), |x - ↑(round x)| ≤ |x - ↑z|
+@Finset.sup' : {α : Type u_1} → {β : Type u_2} → [inst : SemilatticeSup α] → (s : Finset β) → s.Nonempty → (β → α) → α
+@Finset.le_sup' : ∀ {α : Type u_1} {β : Type u_2} [inst : SemilatticeSup α] {s : Finset β} (f : β → α) {b : β}
+  (h : b ∈ s), f b ≤ s.sup' ⋯ f
+@Finset.card_equiv : ∀ {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (e : α ≃ β),
+  (∀ (i : α), i ∈ s ↔ e i ∈ t) → s.card = t.card
+@Real.continuous_const_rpow : ∀ {a : ℝ}, a ≠ 0 → Continuous fun x => a ^ x
+Real.sqrt_eq_rpow : ∀ (x : ℝ), √x = x ^ (1 / 2)
+@Filter.eventually_inf_principal : ∀ {α : Type u_1} {f : Filter α} {p : α → Prop} {s : Set α},
+  (∀ᶠ (x : α) in f ⊓ Filter.principal s, p x) ↔ ∀ᶠ (x : α) in f, x ∈ s → p x
+@segment_subset_convexHull : ∀ {𝕜 : Type u_1} {E : Type u_2} [inst : Semiring 𝕜] [inst_1 : PartialOrder 𝕜]
+  [inst_2 : AddCommMonoid E] [inst_3 : Module 𝕜 E] {s : Set E} {x y : E},
+  x ∈ s → y ∈ s → segment 𝕜 x y ⊆ (convexHull 𝕜) s
